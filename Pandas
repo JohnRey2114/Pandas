@@ -1,0 +1,20 @@
+import pandas as pd
+
+df = pd.read_csv("sales.csv")
+print(pd.__version__)
+print(df.head())
+df.info()
+df["revenue"]=(
+    df["quantity"]*df["unit_price"]
+)
+print(df.loc[df["quantity"]>=3])
+
+summary = (
+    df.groupby("product")["revenue"]
+    .sum()
+    .sort_values(ascending=False)
+)
+print(summary)
+summary.reset_index().to_csv(
+    "product_report.csv",index=False
+)
